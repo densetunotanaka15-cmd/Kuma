@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>クマ注意！山形県クマ対策アプリ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Black+Han+Sans&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bear-dark: #1a0a00;
+    --bear-brown: #6b3a1f;
+    --bear-amber: #d4790a;
+    --bear-orange: #f5920a;
+    --bear-red: #c0392b;
+    --bear-cream: #fef3e2;
+    --bear-light: #fff8f0;
+    --danger-red: #e74c3c;
+    --safe-green: #27ae60;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bear-dark);
+    color: var(--bear-cream);
+    font-family: 'Noto Sans JP', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #1a0a00 0%, #3d1c0a 50%, #1a0a00 100%);
+    padding: 20px 16px 16px;
+    text-align: center;
+    border-bottom: 3px solid var(--bear-amber);
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center top, rgba(212,121,10,0.2) 0%, transparent 70%);
+  }
+
+  .header-emoji {
+    font-size: 56px;
+    display: block;
+    animation: bearBounce 2s ease-in-out infinite;
+    position: relative;
+  }
+
+  @keyframes bearBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  header h1 {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 28px;
+    color: var(--bear-orange);
+    letter-spacing: 2px;
+    margin-top: 8px;
+    text-shadow: 0 0 20px rgba(245,146,10,0.5);
+    position: relative;
+  }
+
+  header p {
+    font-size: 13px;
+    color: #c9a97a;
+    margin-top: 4px;
+    position: relative;
+  }
+
+  /* DANGER LEVEL BANNER */
+  .danger-banner {
+    background: linear-gradient(90deg, var(--danger-red), #8b0000, var(--danger-red));
+    background-size: 200% 100%;
+    animation: dangerPulse 2s linear infinite;
+    padding: 12px 16px;
+    text-align: center;
+    font-weight: 900;
+    font-size: 15px;
+    letter-spacing: 1px;
+    cursor: pointer;
+  }
+
+  @keyframes dangerPulse {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 200% 0%; }
+  }
+
+  .danger-banner .blink {
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* NAV TABS */
+  .nav-tabs {
+    display: flex;
+    background: #0f0600;
+    border-bottom: 2px solid var(--bear-brown);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    flex: 0 0 auto;
+    padding: 12px 16px;
+    background: none;
+    border: none;
+    color: #8a6040;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .tab-btn .tab-icon { font-size: 20px; }
+
+  .tab-btn.active {
+    color: var(--bear-orange);
+    border-bottom-color: var(--bear-orange);
+    background: rgba(245,146,10,0.08);
+  }
+
+  .tab-btn:hover { color: var(--bear-amber); }
+
+  /* SECTIONS */
+  .section { display: none; padding: 16px; }
+  .section.active { display: block; }
+
+  /* CARDS */
+  .card {
+    background: linear-gradient(135deg, #2a1206, #1f0d04);
+    border: 1px solid var(--bear-brown);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--bear-amber), transparent);
+  }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--bear-orange);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* MAP LINK BUTTON */
+  .map-link-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    background: linear-gradient(135deg, #2a1206, #1f0d04);
+    border: 2px solid var(--bear-amber);
+    border-radius: 14px;
+    padding: 20px 18px;
+    margin-bottom: 14px;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .map-link-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at top left, rgba(212,121,10,0.15) 0%, transparent 60%);
+  }
+
+  .map-link-btn:hover {
+    border-color: var(--bear-orange);
+    box-shadow: 0 0 24px rgba(212,121,10,0.4);
+    transform: scale(1.02);
+  }
+
+  .map-link-btn:active { transform: scale(0.98); }
+
+  .map-link-inner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+  }
+
+  .map-link-icon { font-size: 42px; flex-shrink: 0; }
+
+  .map-link-title {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--bear-orange);
+    margin-bottom: 4px;
+  }
+
+  .map-link-sub {
+    font-size: 12px;
+    color: #c9a97a;
+  }
+
+  .map-link-arrow {
+    margin-left: auto;
+    font-size: 24px;
+    color: var(--bear-amber);
+    font-weight: 900;
+  }
+
+  /* DANGER METER */
+  .danger-meter {
+    background: #0f0600;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 14px;
+    border: 1px solid var(--bear-brown);
+  }
+
+  .meter-label {
+    font-size: 13px;
+    color: #c9a97a;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .meter-bar {
+    height: 20px;
+    background: #1a0a00;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .meter-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 1s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .meter-fill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.2) 50%, transparent 100%);
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  .meter-high { background: linear-gradient(90deg, #e74c3c, #c0392b); width: 85%; }
+  .meter-mid { background: linear-gradient(90deg, #f39c12, #e67e22); width: 60%; }
+  .meter-low { background: linear-gradient(90deg, #27ae60, #2ecc71); width: 25%; }
+
+  /* TIME DANGER */
+  .time-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .time-card {
+    background: #0f0600;
+    border-radius: 10px;
+    padding: 12px 8px;
+    text-align: center;
+    border: 1px solid var(--bear-brown);
+    transition: transform 0.2s;
+  }
+
+  .time-card:hover { transform: scale(1.03); }
+  .time-card.danger-high { border-color: var(--danger-red); background: rgba(231,76,60,0.1); }
+  .time-card.danger-mid { border-color: #f39c12; background: rgba(243,156,18,0.1); }
+  .time-card.danger-low { border-color: var(--safe-green); background: rgba(39,174,96,0.1); }
+
+  .time-card .time-icon { font-size: 28px; margin-bottom: 4px; }
+  .time-card .time-label { font-size: 12px; color: #c9a97a; }
+  .time-card .time-danger { font-size: 11px; font-weight: 700; margin-top: 4px; }
+  .danger-high .time-danger { color: var(--danger-red); }
+  .danger-mid .time-danger { color: #f39c12; }
+  .danger-low .time-danger { color: var(--safe-green); }
+
+  /* SEASON CALENDAR */
+  .season-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .season-card {
+    background: #0f0600;
+    border-radius: 10px;
+    padding: 12px;
+    border: 1px solid var(--bear-brown);
+  }
+
+  .season-card .season-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--bear-orange);
+    margin-bottom: 8px;
+  }
+
+  .season-card .activity-bar {
+    height: 8px;
+    background: #1a0a00;
+    border-radius: 4px;
+    margin-bottom: 6px;
+    overflow: hidden;
+  }
+
+  .activity-fill {
+    height: 100%;
+    border-radius: 4px;
+  }
+
+  .season-card p { font-size: 11px; color: #8a6040; line-height: 1.5; }
+
+  /* CHECKLIST */
+  .checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(107,58,31,0.3);
+    cursor: pointer;
+    transition: background 0.2s;
+    border-radius: 6px;
+    padding-left: 8px;
+  }
+
+  .checklist-item:hover { background: rgba(245,146,10,0.05); }
+  .checklist-item:last-child { border-bottom: none; }
+
+  .check-box {
+    width: 26px;
+    height: 26px;
+    border: 2px solid var(--bear-amber);
+    border-radius: 6px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-size: 14px;
+  }
+
+  .checklist-item.checked .check-box {
+    background: var(--bear-amber);
+    border-color: var(--bear-amber);
+  }
+
+  .checklist-item.checked .check-text {
+    text-decoration: line-through;
+    opacity: 0.5;
+  }
+
+  .check-text { font-size: 14px; }
+  .check-sub { font-size: 11px; color: #8a6040; margin-top: 2px; }
+
+  /* EMERGENCY */
+  .emergency-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, rgba(231,76,60,0.2), rgba(139,0,0,0.2));
+    border: 1px solid var(--danger-red);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s;
+  }
+
+  .emergency-btn:hover {
+    background: linear-gradient(135deg, rgba(231,76,60,0.35), rgba(139,0,0,0.35));
+    transform: scale(1.01);
+  }
+
+  .emergency-btn .e-label { font-size: 14px; font-weight: 700; color: #ff6b6b; }
+  .emergency-btn .e-num { font-size: 22px; font-weight: 900; color: white; font-family: monospace; }
+  .emergency-btn .e-desc { font-size: 11px; color: #c9a97a; margin-top: 2px; }
+
+  /* BEAR SOUND BUTTON */
+  .sound-btn {
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(135deg, #2a1206, #3d1c0a);
+    border: 2px solid var(--bear-amber);
+    border-radius: 16px;
+    color: var(--bear-cream);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .sound-btn:hover {
+    background: linear-gradient(135deg, #3d1c0a, #4d2510);
+    box-shadow: 0 0 20px rgba(212,121,10,0.3);
+    transform: scale(1.02);
+  }
+
+  .sound-btn:active { transform: scale(0.98); }
+  .sound-btn .sound-icon { font-size: 42px; }
+  .sound-btn .sound-label { font-size: 18px; color: var(--bear-orange); }
+  .sound-btn .sound-sub { font-size: 12px; color: #8a6040; font-weight: 400; }
+
+  .sound-btn.playing {
+    border-color: var(--safe-green);
+    animation: soundPulse 0.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes soundPulse {
+    from { box-shadow: 0 0 10px rgba(39,174,96,0.3); }
+    to { box-shadow: 0 0 30px rgba(39,174,96,0.6); }
+  }
+
+  /* TIPS */
+  .tip-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(107,58,31,0.3);
+  }
+
+  .tip-item:last-child { border-bottom: none; }
+  .tip-num {
+    width: 28px;
+    height: 28px;
+    background: var(--bear-amber);
+    color: var(--bear-dark);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .tip-text { font-size: 13px; line-height: 1.6; }
+  .tip-text strong { color: var(--bear-orange); }
+
+  /* ALERT BOX */
+  .alert-box {
+    background: rgba(231,76,60,0.15);
+    border: 1px solid var(--danger-red);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .alert-box .alert-title {
+    font-weight: 900;
+    color: var(--danger-red);
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+
+  .info-box {
+    background: rgba(212,121,10,0.1);
+    border: 1px solid var(--bear-amber);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 12px;
+    color: #c9a97a;
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+
+  /* PROGRESS RING for checklist */
+  .checklist-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .checklist-progress {
+    font-size: 13px;
+    color: var(--bear-amber);
+    font-weight: 700;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 11px;
+    color: #5a3020;
+    border-top: 1px solid var(--bear-brown);
+    margin-top: 8px;
+  }
+
+  /* SCROLL behavior for tab content */
+  .section { animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* DANGER CHECKER */
+  .checker-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .checker-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .checker-label {
+    font-size: 12px;
+    color: #c9a97a;
+    font-weight: 700;
+  }
+  .checker-col select {
+    background: #0f0600;
+    border: 1px solid var(--bear-amber);
+    border-radius: 8px;
+    color: var(--bear-cream);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 15px;
+    padding: 10px 10px;
+    width: 100%;
+    cursor: pointer;
+    appearance: none;
+    text-align: center;
+  }
+  .checker-col select:focus { outline: none; border-color: var(--bear-orange); }
+
+  .calc-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--bear-amber), var(--bear-orange));
+    border: none;
+    border-radius: 10px;
+    color: var(--bear-dark);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 1px;
+  }
+  .calc-btn:hover { filter: brightness(1.1); transform: scale(1.02); }
+  .calc-btn:active { transform: scale(0.98); }
+
+  /* RESULT CARD */
+  .result-card {
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 12px;
+    text-align: center;
+    border: 2px solid;
+    animation: fadeIn 0.4s ease;
+  }
+  .result-card.lv-extreme { background: rgba(139,0,0,0.25); border-color: #8b0000; }
+  .result-card.lv-high    { background: rgba(231,76,60,0.2);  border-color: var(--danger-red); }
+  .result-card.lv-mid     { background: rgba(243,156,18,0.2); border-color: #f39c12; }
+  .result-card.lv-low     { background: rgba(39,174,96,0.15); border-color: var(--safe-green); }
+
+  .result-level {
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  .result-score-wrap { margin-bottom: 12px; }
+  .result-score-bar {
+    height: 18px;
+    background: #1a0a00;
+    border-radius: 9px;
+    overflow: hidden;
+  }
+  .result-score-fill {
+    height: 100%;
+    border-radius: 9px;
+    transition: width 0.8s ease;
+  }
+  .result-reason {
+    font-size: 13px;
+    color: #c9a97a;
+    line-height: 1.7;
+  }
+
+  /* WARNING ITEMS */
+  .warning-card {
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 10px;
+    border: 1px solid;
+    font-size: 13px;
+    line-height: 1.8;
+    animation: fadeIn 0.4s ease;
+  }
+  .warning-card.w-red   { background: rgba(231,76,60,0.12);  border-color: var(--danger-red); }
+  .warning-card.w-orange{ background: rgba(243,156,18,0.12); border-color: #f39c12; }
+  .warning-card.w-green { background: rgba(39,174,96,0.12);  border-color: var(--safe-green); }
+  .warning-card .w-title {
+    font-weight: 900;
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+  .warning-card.w-red   .w-title { color: #ff6b6b; }
+  .warning-card.w-orange .w-title { color: #f5c518; }
+  .warning-card.w-green  .w-title { color: #2ecc71; }
+
+
+</style>
+</head>
+<body>
+
+<header>
+  <span class="header-emoji">🐻</span>
+  <h1>クマ対策アプリ</h1>
+  <p>山形県クマ出没情報・安全対策ガイド</p>
+</header>
+
+<div class="danger-banner" onclick="refreshDanger()">
+  <span class="blink">⚠️</span>
+  <span id="danger-text"> 本日の警戒レベル：<strong>高</strong> ｜ タップして更新</span>
+  <span class="blink">⚠️</span>
+</div>
+
+<nav class="nav-tabs">
+  <button class="tab-btn active" onclick="showTab('map')">
+    <span class="tab-icon">🗺️</span>出没マップ
+  </button>
+  <button class="tab-btn" onclick="showTab('danger')">
+    <span class="tab-icon">📊</span>危険度
+  </button>
+  <button class="tab-btn" onclick="showTab('checklist')">
+    <span class="tab-icon">🎒</span>装備
+  </button>
+  <button class="tab-btn" onclick="showTab('action')">
+    <span class="tab-icon">🚨</span>対処法
+  </button>
+  <button class="tab-btn" onclick="showTab('sound')">
+    <span class="tab-icon">🔊</span>撃退音
+  </button>
+  <button class="tab-btn" onclick="showTab('contact')">
+    <span class="tab-icon">📞</span>緊急連絡
+  </button>
+</nav>
+
+<!-- MAP TAB -->
+<div class="section active" id="tab-map">
+  <div class="info-box">
+    📍 山形県内のクマ出没情報マップ。ピンの位置を確認して、山行・外出の計画に活用してください。
+  </div>
+  <button class="map-link-btn" onclick="window.open('https://www.google.com/maps/d/u/0/viewer?mid=1kKnd-ENAjsnRO_xAHAPnywScjnTLjyQn&hl=ja&ll=38.25912032380906%2C140.3060597261334&z=10', '_blank')">
+    <div class="map-link-inner">
+      <span class="map-link-icon">🗺️</span>
+      <div>
+        <div class="map-link-title">クマ出没マップを開く（別タブ）</div>
+        <div class="map-link-sub">タップするとGoogleマップで最新情報を確認できます</div>
+      </div>
+      <span class="map-link-arrow">↗</span>
+    </div>
+  </button>
+
+</div>
+
+<!-- DANGER TAB -->
+<div class="section" id="tab-danger">
+
+  <div class="card">
+    <div class="card-title">🔍 危険度チェッカー</div>
+    <div class="checker-row">
+      <div class="checker-col">
+        <label class="checker-label">📅 月を選ぶ</label>
+        <select id="sel-month" onchange="calcDanger()">
+          <option value="">-- 月 --</option>
+          <option value="1">1月</option>
+          <option value="2">2月</option>
+          <option value="3">3月</option>
+          <option value="4">4月</option>
+          <option value="5">5月</option>
+          <option value="6">6月</option>
+          <option value="7">7月</option>
+          <option value="8">8月</option>
+          <option value="9">9月</option>
+          <option value="10">10月</option>
+          <option value="11">11月</option>
+          <option value="12">12月</option>
+        </select>
+      </div>
+      <div class="checker-col">
+        <label class="checker-label">🕐 時間を選ぶ</label>
+        <select id="sel-hour" onchange="calcDanger()">
+          <option value="">-- 時 --</option>
+          <option value="0">0時</option>
+          <option value="1">1時</option>
+          <option value="2">2時</option>
+          <option value="3">3時</option>
+          <option value="4">4時</option>
+          <option value="5">5時</option>
+          <option value="6">6時</option>
+          <option value="7">7時</option>
+          <option value="8">8時</option>
+          <option value="9">9時</option>
+          <option value="10">10時</option>
+          <option value="11">11時</option>
+          <option value="12">12時</option>
+          <option value="13">13時</option>
+          <option value="14">14時</option>
+          <option value="15">15時</option>
+          <option value="16">16時</option>
+          <option value="17">17時</option>
+          <option value="18">18時</option>
+          <option value="19">19時</option>
+          <option value="20">20時</option>
+          <option value="21">21時</option>
+          <option value="22">22時</option>
+          <option value="23">23時</option>
+        </select>
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcDanger()">危険度を判定する 🐻</button>
+  </div>
+
+  <!-- RESULT -->
+  <div id="danger-result" style="display:none">
+    <div class="result-card" id="result-card">
+      <div class="result-level" id="result-level"></div>
+      <div class="result-score-wrap">
+        <div class="result-score-bar">
+          <div class="result-score-fill" id="result-bar"></div>
+        </div>
+      </div>
+      <div class="result-reason" id="result-reason"></div>
+    </div>
+    <div id="result-warnings"></div>
+  </div>
+
+  <div class="card" style="margin-top:4px">
+    <div class="card-title">🍂 季節別クマ活動カレンダー</div>
+    <div class="season-grid">
+      <div class="season-card">
+        <div class="season-name">🌸 春（3〜5月）</div>
+        <div class="activity-bar"><div class="activity-fill" style="width:90%;background:linear-gradient(90deg,#e74c3c,#c0392b)"></div></div>
+        <p>冬眠明けで極めて危険。空腹で攻撃的。山菜採りに注意！</p>
+      </div>
+      <div class="season-card">
+        <div class="season-name">☀️ 夏（6〜8月）</div>
+        <div class="activity-bar"><div class="activity-fill" style="width:50%;background:linear-gradient(90deg,#f39c12,#e67e22)"></div></div>
+        <p>比較的落ち着くが、子連れの母グマは危険。</p>
+      </div>
+      <div class="season-card">
+        <div class="season-name">🍁 秋（9〜11月）</div>
+        <div class="activity-bar"><div class="activity-fill" style="width:95%;background:linear-gradient(90deg,#8e44ad,#c0392b)"></div></div>
+        <p>冬眠前の食欲期。<strong>年間最多出没期！</strong>ブナの実不作年は市街地にも出没。</p>
+      </div>
+      <div class="season-card">
+        <div class="season-name">❄️ 冬（12〜2月）</div>
+        <div class="activity-bar"><div class="activity-fill" style="width:15%;background:linear-gradient(90deg,#27ae60,#2ecc71)"></div></div>
+        <p>冬眠中。ただし穴の近くは危険。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    🌰 <strong>ブナの実の豊凶に注目！</strong><br>
+    山形県では毎年秋にブナの実の豊凶調査を実施。不作の年はクマが食料を求めて里山・市街地へ多く出没する傾向があります。県の情報を定期確認してください。
+  </div>
+</div>
+
+<!-- CHECKLIST TAB -->
+<div class="section" id="tab-checklist">
+  <div class="card">
+    <div class="checklist-header">
+      <div class="card-title" style="margin-bottom:0">🎒 山行前チェックリスト</div>
+      <div class="checklist-progress" id="progress-text">0 / 8</div>
+    </div>
+    <div id="checklist">
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-text">🔔 熊鈴を装着した</div><div class="check-sub">連続音が出るタイプが効果的</div></div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-text">🔴 クマ撃退スプレーを携帯した</div><div class="check-sub">有効期限を確認。すぐ出せる場所に</div></div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-text">👥 複数人で行動する</div><div class="check-sub">単独行動は絶対禁止</div></div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-text">📋 行き先を家族に伝えた</div><div class="check-sub">入山・下山予定時刻も共有</div></div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-text">📱 スマホ充電を確認した</div><div class="check-sub">モバイルバッテリーも持参を</div></div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-text">🗺️ 出没マップを確認した</div><div class="check-sub">当日の最新情報を必ずチェック</div></div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-text">🚫 食べ物・匂いの管理</div><div class="check-sub">食品の匂いはクマを引き寄せる</div></div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div><div class="check-text">⏰ 日没前に下山する計画</div><div class="check-sub">夕方は特に危険。余裕を持って</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="info-box">
+    💡 <strong>山菜採りの方へ：</strong>藪の中への単独進入はやめましょう。クマは薄暗い場所を好みます。声を出しながら行動するのが有効です。
+  </div>
+</div>
+
+<!-- ACTION TAB -->
+<div class="section" id="tab-action">
+  <div class="alert-box">
+    <div class="alert-title">🚨 クマに遭遇したら</div>
+    落ち着いて行動することが最重要です。パニックになると危険が増します。
+  </div>
+
+  <div class="card">
+    <div class="card-title">✅ やること</div>
+    <div class="tip-item">
+      <div class="tip-num">1</div>
+      <div class="tip-text"><strong>静かに、ゆっくり後退する</strong><br>目を離さず、背中を向けずに距離を取る。走って逃げない（追いかけてくる）。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">2</div>
+      <div class="tip-text"><strong>クマ撃退スプレーを構える</strong><br>風向きを確認。2〜3m以内に近づいたら噴射。目・鼻を狙う。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">3</div>
+      <div class="tip-text"><strong>大きな声でゆっくり話しかける</strong><br>「クマさん！クマさん！」と落ち着いた声で存在を知らせる。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">4</div>
+      <div class="tip-text"><strong>攻撃されたら死んだふり（最終手段）</strong><br>地面に伏せ、首の後ろを手で守る。腹ばいになりうずくまる。</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">❌ やってはいけないこと</div>
+    <div class="tip-item">
+      <div class="tip-num" style="background:#e74c3c;color:white">×</div>
+      <div class="tip-text"><strong>絶対に走って逃げない</strong><br>時速40〜50kmで追いかけてくる。人間は必ず負ける。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num" style="background:#e74c3c;color:white">×</div>
+      <div class="tip-text"><strong>目を離さない・背中を見せない</strong><br>目を合わせすぎてもいけないが、背中を向けると突進される。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num" style="background:#e74c3c;color:white">×</div>
+      <div class="tip-text"><strong>木に登らない</strong><br>クマは人間より木登りが上手。逃げ場を失うだけ。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num" style="background:#e74c3c;color:white">×</div>
+      <div class="tip-text"><strong>食べ物を投げ与えない</strong><br>人に慣れたクマは繰り返し出没し、より危険になる。</div>
+    </div>
+  </div>
+</div>
+
+<!-- SOUND TAB -->
+<div class="section" id="tab-sound">
+  <div class="info-box">
+    🔊 <strong>音でクマに存在を知らせましょう！</strong><br>
+    クマは人間との遭遇を好みません。音を出して「人がいる」と知らせることが最も効果的な予防です。
+  </div>
+
+  <button class="sound-btn" id="bell-btn" onclick="playBellSound()">
+    <span class="sound-icon">🔔</span>
+    <span class="sound-label">熊鈴を鳴らす</span>
+    <span class="sound-sub">タップで熊鈴の音を再生</span>
+  </button>
+
+  <button class="sound-btn" id="clap-btn" onclick="playClapSound()">
+    <span class="sound-icon">👏</span>
+    <span class="sound-label">手を叩く音</span>
+    <span class="sound-sub">タップでパンパン音を再生</span>
+  </button>
+
+  <button class="sound-btn" id="voice-btn" onclick="playVoiceAlert()">
+    <span class="sound-icon">📢</span>
+    <span class="sound-label">「クマ出たぞ！」警告音声</span>
+    <span class="sound-sub">タップで音声を再生</span>
+  </button>
+
+  <div class="card">
+    <div class="card-title">💡 音に関するTips</div>
+    <div class="tip-item">
+      <div class="tip-num">✓</div>
+      <div class="tip-text">熊鈴は<strong>金属製の鈴音タイプ</strong>が最も効果的。プラスチック製は音が小さい。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">✓</div>
+      <div class="tip-text"><strong>風向きに注意。</strong>風上から来られると音が届きにくいので、特に注意が必要。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">✓</div>
+      <div class="tip-text">霧や雨の日は視界と聴覚が制限されるため、<strong>より大きな音で行動</strong>しましょう。</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT TAB -->
+<div class="section" id="tab-contact">
+  <div class="alert-box">
+    <div class="alert-title">🚨 クマを目撃したら速やかに通報！</div>
+    目撃情報の共有が地域の安全を守ります。発見した場所・時間・頭数を伝えてください。
+  </div>
+
+  <div class="card">
+    <div class="card-title">📞 緊急・通報先</div>
+
+    <a class="emergency-btn" href="tel:110">
+      <div>
+        <div class="e-label">🚔 警察（緊急時）</div>
+        <div class="e-desc">クマに追われている・被害を受けた場合</div>
+      </div>
+      <div class="e-num">110</div>
+    </a>
+
+    <a class="emergency-btn" href="tel:119">
+      <div>
+        <div class="e-label">🚑 救急・消防</div>
+        <div class="e-desc">クマに負傷した場合</div>
+      </div>
+      <div class="e-num">119</div>
+    </a>
+
+    <a class="emergency-btn" href="tel:0236282111">
+      <div>
+        <div class="e-label">🏔️ 山形県庁 農林水産部</div>
+        <div class="e-desc">クマ出没情報の通報・相談</div>
+      </div>
+      <div class="e-num" style="font-size:14px">023-630-2211</div>
+    </a>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📋 通報時に伝えること</div>
+    <div class="tip-item">
+      <div class="tip-num">1</div>
+      <div class="tip-text"><strong>発見場所</strong>（地名・住所・目標物）</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">2</div>
+      <div class="tip-text"><strong>発見日時</strong>（正確な時刻）</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">3</div>
+      <div class="tip-text"><strong>クマの特徴</strong>（大きさ・頭数・行動）</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">4</div>
+      <div class="tip-text"><strong>通報者の情報</strong>（氏名・連絡先）</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🌐 役立つリンク</div>
+    <div class="tip-item">
+      <div class="tip-num">🔗</div>
+      <div class="tip-text"><a href="https://www.pref.yamagata.jp" target="_blank" style="color:var(--bear-orange)">山形県公式サイト</a><br><span style="font-size:11px;color:#8a6040">最新のクマ出没情報を確認</span></div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">🔗</div>
+      <div class="tip-text"><a href="https://www.env.go.jp/nature/choju/docs/docs4.html" target="_blank" style="color:var(--bear-orange)">環境省 クマ対策ガイド</a><br><span style="font-size:11px;color:#8a6040">正しい対処法を学ぶ</span></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  ⚠️ 本アプリの情報は参考用です。必ず行政・警察の最新情報を確認してください。<br>
+  山形県クマ対策アプリ © 2024
+</footer>
+
+<script>
+// DANGER CALCULATOR
+function calcDanger() {
+  const month = parseInt(document.getElementById('sel-month').value);
+  const hour  = parseInt(document.getElementById('sel-hour').value);
+  if (isNaN(month) || isNaN(hour)) return;
+
+  // Month score (1-5)
+  const monthScore = {
+    1:1, 2:1, 3:4, 4:5, 5:5,
+    6:3, 7:3, 8:3, 9:5, 10:5, 11:4, 12:1
+  }[month];
+
+  // Hour score (1-5)
+  let hourScore;
+  if (hour >= 0  && hour <= 3)  hourScore = 4; // deep night
+  if (hour >= 4  && hour <= 6)  hourScore = 5; // dawn - worst
+  if (hour >= 7  && hour <= 9)  hourScore = 3;
+  if (hour >= 10 && hour <= 15) hourScore = 2;
+  if (hour >= 16 && hour <= 19) hourScore = 5; // dusk - worst
+  if (hour >= 20 && hour <= 23) hourScore = 4; // night
+
+  const total = Math.round((monthScore * 0.55 + hourScore * 0.45) * 20); // 0-100
+  const pct = Math.min(total, 100);
+
+  // Level
+  let level, levelClass, barColor, emoji;
+  if (pct >= 80)      { level='最高危険度'; levelClass='lv-extreme'; barColor='linear-gradient(90deg,#8b0000,#e74c3c)'; emoji='🚨'; }
+  else if (pct >= 60) { level='危険度：高'; levelClass='lv-high';    barColor='linear-gradient(90deg,#e74c3c,#c0392b)'; emoji='⚠️'; }
+  else if (pct >= 35) { level='危険度：中'; levelClass='lv-mid';     barColor='linear-gradient(90deg,#f39c12,#e67e22)'; emoji='△'; }
+  else                { level='危険度：低'; levelClass='lv-low';      barColor='linear-gradient(90deg,#27ae60,#2ecc71)'; emoji='✅'; }
+
+  // Month reason
+  const monthReasons = {
+    1:'1月はクマの冬眠期。山中での遭遇リスクは低いです。',
+    2:'2月もほぼ冬眠中ですが、暖冬年は早期覚醒に注意。',
+    3:'3月は冬眠明け直前。空腹状態のクマが動き始めます。',
+    4:'4月は冬眠明けで最も攻撃的。山菜採りは特に危険！',
+    5:'5月は母グマが子連れで活動。出没件数が急増します。',
+    6:'6月は活動が落ち着く時期ですが油断は禁物。',
+    7:'7月・夏は比較的落ち着くが、川沿いは注意が必要。',
+    8:'8月も夏で活動は控えめ。子グマの独立期で単独行動増。',
+    9:'9月は冬眠前の食欲期突入。出没件数が急増します！',
+    10:'10月はブナの実を求めて里山・農地へ大量出没。最危険月！',
+    11:'11月は冬眠前ラスト。残り餌を求めて人里にも出没。',
+    12:'12月は冬眠入り。ただし入眠前後は活動することも。',
+  };
+  const hourReasons = {
+    0:'深夜〜未明は人が少なくクマが大胆に行動します。',
+    4:'夜明け前後（4〜6時）は最もクマが活発な時間帯です。',
+    7:'早朝は活動が活発。山菜採りの時間帯と重なり危険。',
+    10:'日中（10〜15時）は比較的安全な時間帯です。',
+    16:'夕方（16〜19時）は朝と並ぶ最危険時間帯です。',
+    20:'夜間は視界が悪く、遭遇時の対処が困難です。',
+  };
+
+  // Pick closest hour reason
+  const hrKeys = [0,4,7,10,16,20];
+  let hrKey = hrKeys.reduce((a,b) => Math.abs(b-hour)<Math.abs(a-hour)?b:a);
+  const reason = monthReasons[month] + '<br>' + hourReasons[hrKey];
+
+  // Render result card
+  const rc = document.getElementById('result-card');
+  rc.className = 'result-card ' + levelClass;
+  document.getElementById('result-level').innerHTML = emoji + ' ' + level + ' ' + emoji + '<br><span style="font-size:32px;color:var(--bear-orange)">' + pct + '<span style="font-size:16px">点</span></span>';
+  const bar = document.getElementById('result-bar');
+  bar.style.width = '0%';
+  bar.style.background = barColor;
+  setTimeout(() => bar.style.width = pct + '%', 50);
+  document.getElementById('result-reason').innerHTML = reason;
+
+  // Warnings
+  const warnings = [];
+  const isHighRisk = pct >= 60;
+  const isSpring = month >= 3 && month <= 5;
+  const isAutumn = month >= 9 && month <= 11;
+  const isDawn   = hour >= 4 && hour <= 7;
+  const isDusk   = hour >= 16 && hour <= 19;
+  const isNight  = hour >= 20 || hour <= 3;
+
+  if (isHighRisk) {
+    warnings.push({cls:'w-red', title:'🌊 川・沢へは近づかないで！',
+      body:'クマは川や沢沿いを移動ルートとして多用します。川の音でお互いの気配が気づきにくく、突然の遭遇が起きやすいです。釣りや川遊びは複数人で、この時期は特に避けてください。'});
+  }
+  if (isSpring) {
+    warnings.push({cls:'w-red', title:'🌿 山菜採りは最大警戒で！',
+      body:'春の山菜シーズンはクマの冬眠明けと重なります。ワラビ・タラの芽などの山菜ポイントはクマも好む場所です。必ず複数人で、熊鈴・スプレーを携帯してください。'});
+  }
+  if (isAutumn) {
+    warnings.push({cls:'w-red', title:'🌰 農地・果樹園に注意！',
+      body:'秋はクマが農地のリンゴ・柿・栗などを求めて里山に大量出没します。農作業中も熊鈴を鳴らし続け、収穫後の落ち果実は放置しないようにしてください。'});
+  }
+  if (isDawn || isDusk) {
+    warnings.push({cls:'w-orange', title:'🌅 この時間は外出を最小限に！',
+      body:'夜明けと夕暮れはクマが最も活発に行動する時間帯です。犬の散歩・ゴミ出し・農作業でも油断は禁物。外出時は必ず音を出して行動しましょう。'});
+  }
+  if (isNight) {
+    warnings.push({cls:'w-red', title:'🌙 夜間の単独外出は禁止！',
+      body:'夜間はクマとの遭遇時に視界が確保できず、非常に危険です。懐中電灯があっても単独での山中・農地への外出は絶対に避けてください。'});
+  }
+  if (pct < 35) {
+    warnings.push({cls:'w-green', title:'✅ 比較的安全な条件です',
+      body:'この時期・時間帯はクマの活動が落ち着いています。ただし油断は禁物。熊鈴の携帯と複数人での行動は常に心がけてください。'});
+  }
+
+  const wHTML = warnings.map(w =>
+    `<div class="warning-card ${w.cls}"><div class="w-title">${w.title}</div>${w.body}</div>`
+  ).join('');
+  document.getElementById('result-warnings').innerHTML = wHTML;
+  document.getElementById('danger-result').style.display = 'block';
+  document.getElementById('danger-result').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function showTab(tabId) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// CHECKLIST
+function toggleCheck(item) {
+  item.classList.toggle('checked');
+  if (item.classList.contains('checked')) {
+    item.querySelector('.check-box').textContent = '✓';
+  } else {
+    item.querySelector('.check-box').textContent = '';
+  }
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = document.querySelectorAll('.checklist-item').length;
+  const checked = document.querySelectorAll('.checklist-item.checked').length;
+  document.getElementById('progress-text').textContent = checked + ' / ' + total;
+}
+
+// DANGER BANNER
+const dangerLevels = [
+  { text: ' 本日の警戒レベル：<strong>高</strong> ｜ 山形市周辺で目撃情報あり', class: 'high' },
+  { text: ' 早朝・夕方は特に注意！ 単独行動は禁止', class: 'high' },
+  { text: ' 3月5日 村山市で目撃情報。最新マップを確認！', class: 'high' },
+];
+let dangerIdx = 0;
+function refreshDanger() {
+  dangerIdx = (dangerIdx + 1) % dangerLevels.length;
+  document.getElementById('danger-text').innerHTML = dangerLevels[dangerIdx].text;
+}
+setInterval(refreshDanger, 4000);
+
+// SOUND FUNCTIONS using Web Audio API
+let audioCtx = null;
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+
+function playBellSound() {
+  const ctx = getAudioCtx();
+  const btn = document.getElementById('bell-btn');
+  btn.classList.add('playing');
+
+  const times = [0, 0.4, 0.8, 1.2, 1.6, 2.0, 2.4];
+  times.forEach(t => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.frequency.setValueAtTime(1200, ctx.currentTime + t);
+    osc.frequency.exponentialRampToValueAtTime(800, ctx.currentTime + t + 0.3);
+    gain.gain.setValueAtTime(0.3, ctx.currentTime + t);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + t + 0.4);
+    osc.start(ctx.currentTime + t);
+    osc.stop(ctx.currentTime + t + 0.4);
+  });
+
+  setTimeout(() => btn.classList.remove('playing'), 3000);
+}
+
+function playClapSound() {
+  const ctx = getAudioCtx();
+  const btn = document.getElementById('clap-btn');
+  btn.classList.add('playing');
+
+  const times = [0, 0.5, 1.0, 1.5, 2.0];
+  times.forEach(t => {
+    const bufferSize = ctx.sampleRate * 0.1;
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+    }
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.5, ctx.currentTime + t);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + t + 0.1);
+    source.connect(gain);
+    gain.connect(ctx.destination);
+    source.start(ctx.currentTime + t);
+    source.stop(ctx.currentTime + t + 0.15);
+  });
+
+  setTimeout(() => btn.classList.remove('playing'), 2800);
+}
+
+function playVoiceAlert() {
+  const btn = document.getElementById('voice-btn');
+  btn.classList.add('playing');
+
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance('クマが出たぞ！逃げろ！クマが出たぞ！注意してください！');
+    utterance.lang = 'ja-JP';
+    utterance.rate = 0.9;
+    utterance.pitch = 1.1;
+    utterance.volume = 1;
+    window.speechSynthesis.speak(utterance);
+    utterance.onend = () => btn.classList.remove('playing');
+    setTimeout(() => btn.classList.remove('playing'), 5000);
+  } else {
+    const ctx = getAudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(880, ctx.currentTime);
+    gain.gain.setValueAtTime(0.2, ctx.currentTime);
+    osc.start();
+    osc.stop(ctx.currentTime + 2);
+    setTimeout(() => btn.classList.remove('playing'), 2000);
+  }
+}
+</script>
+</body>
+</html>
